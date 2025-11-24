@@ -3,6 +3,7 @@ package com.spp.quizapp.controller;
 import com.spp.quizapp.entity.Question;
 import com.spp.quizapp.entity.QuestionWrapper;
 import com.spp.quizapp.entity.Quiz;
+import com.spp.quizapp.entity.Response;
 import com.spp.quizapp.service.QuizService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,6 +30,11 @@ public class QuizController {
     public ResponseEntity<List<QuestionWrapper>> getQuizQuestions(@PathVariable Integer id){
         return quizService.getQuizQuestions(id);
 
+    }
+
+    @PostMapping("/submit/{id}")
+    public ResponseEntity<?> submitQuiz(@PathVariable Integer id, @RequestBody List<Response> responses){
+        return quizService.calculateResult(id, responses);
     }
 
 

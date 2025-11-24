@@ -1,15 +1,12 @@
 package com.spp.quizapp.service;
 
-import com.spp.quizapp.entity.Question;
-import com.spp.quizapp.entity.QuestionWrapper;
-import com.spp.quizapp.entity.Quiz;
+import com.spp.quizapp.entity.*;
 import com.spp.quizapp.repo.QuestionRepository;
 import com.spp.quizapp.repo.QuizRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -55,6 +52,30 @@ public class QuizService {
 
         return new ResponseEntity<>(questionsForUser, HttpStatus.OK);
 
+
+    }
+
+    public ResponseEntity<?> calculateResult(Integer quizId, List<Response> responses) {
+
+        Quiz quiz = quizRepository.findById(quizId).orElseThrow(()-> new RuntimeException("Expection occured!!!"));
+        List<Question> questions = quiz.getQuestions();
+        int result =0;
+        int i=0;
+
+        for(Response response:responses){
+            //System.out.println("response obj "+response);
+            if(response.response().trim().equals(questions.get(i).getRightAnswer().trim())) {
+              //  System.out.println("response.response() " + response.response());
+              //  System.out.println((questions.get(i).getId() + " " + questions.get(i).getRightAnswer()));
+              //  System.out.println("Matched ");
+                result++;
+              //  System.out.println("Result " + result);
+               // System.out.println("******");
+
+            }
+            i++;
+        }
+         return new ResponseEntity<>(new Score(quizId,result),HttpStatus.OK);
 
     }
 }
